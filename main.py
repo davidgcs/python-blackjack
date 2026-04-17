@@ -54,14 +54,14 @@ dealer_score = calc_score(dealer_hand)
 playing = check_win(player_hand, player_score)
 
 while playing:
-    choice = input("\nIf you want one more card type 'hit' otherwise type 'stand': ")
+    choice = input("\nIf you want one more card type 'hit' otherwise type 'pass': (h/p) ")
 
-    if choice == "hit":
+    if choice == "hit" or choice == "h":
         player_hand.append(get_card())
         player_score = calc_score(player_hand)
         playing = check_win(player_hand, player_score)
 
-    elif choice == "stand":
+    elif choice == "pass" or choice == "p":
         playing = check_win(player_hand, player_score, dealer_hand)
 
     else:
